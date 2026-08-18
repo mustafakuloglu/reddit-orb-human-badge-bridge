@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>World Orb Verification</title>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <div class="mark" aria-hidden="true">🌐</div>
+        <p class="eyebrow">ORB PROOF OF HUMAN</p>
+        <h1>Verify your human badge</h1>
+        <p id="status" class="status" aria-live="polite">Loading verification request…</p>
+
+        <button id="start" type="button" hidden>Generate World QR code</button>
+
+        <section id="qr-panel" class="qr-panel" hidden>
+          <canvas id="qr" aria-label="World verification QR code"></canvas>
+          <p>Scan this QR code with World App.</p>
+          <a id="world-link" class="world-link" target="_blank" rel="noopener noreferrer">
+            Open in World App
+          </a>
+        </section>
+
+        <div id="spinner" class="spinner" aria-label="Waiting for World verification" hidden></div>
+
+        <div class="privacy">
+          <strong>No Reddit username is shared.</strong>
+          This page receives a short-lived signed request in the URL fragment, returns the proof to
+          Reddit, and stores nothing.
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
