@@ -1,0 +1,23 @@
+src/main.ts
+  s_67e70ea6c3a04f::t_db6afb5ebff1d0 23,65-72,119-131,142
+docs/assets/index-B_oTUoR0.js
+  s_67e70ea6c3a04f::t_32351b6976286b 9
+docs/index.html
+  s_67e70ea6c3a04f::t_520da32ececfc9 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "830b1dedbe2c1e89a963bb58bd98fe1f997368c6",
+  "prompts": {},
+  "sessions": {
+    "s_67e70ea6c3a04f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0165e-29b1-73f3-b453-f87c60d055d7",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "mustafakuloglu <mustafakuloglunun@gmail.com>"
+    }
+  }
+}
