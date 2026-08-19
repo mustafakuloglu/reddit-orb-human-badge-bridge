@@ -20,6 +20,7 @@ type BridgePayload = {
       expires_at: number;
       signature: string;
     };
+    callbackUrl: string;
     environment: WorldEnvironment;
     expiresAt: number;
   };
@@ -60,6 +61,14 @@ function readPayload(): BridgePayload {
   }
   if (payload.session.rpContext.rp_id !== payload.session.rpId) {
     throw new Error('The World relying-party context is invalid.');
+  }
+  const callbackUrl = new URL(payload.session.callbackUrl);
+  if (
+    callbackUrl.protocol !== 'https:' ||
+    (!callbackUrl.hostname.endsWith('.devvit.net') &&
+      callbackUrl.hostname !== 'developers.reddit.com')
+  ) {
+    throw new Error('The Reddit return endpoint is invalid.');
   }
   if (payload.session.expiresAt <= Date.now()) {
     throw new Error('This verification request expired. Return to Reddit and try again.');
@@ -106,9 +115,20 @@ async function startVerification(payload: BridgePayload): Promise<void> {
 
   const completion = await request.pollUntilCompletion({ timeout: 9 * 60 * 1000 });
   if (!completion.success) throw new Error(`World verification ended: ${completion.error}`);
-  if (!window.opener) throw new Error('The Reddit verification window was closed. Return to Reddit and try again.');
 
-  window.opener.postMessage(
+  await fetch(session.callbackUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    headers: { 'content-type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify({
+      requestId: session.requestId,
+      idkitResponse: completion.result,
+    }),
+  });
+
+  window.opener?.postMessage(
     {
       type: 'orb-human-badge-proof',
       nonce: payload.nonce,
@@ -119,7 +139,7 @@ async function startVerification(payload: BridgePayload): Promise<void> {
   );
   spinner.hidden = true;
   qrPanel.hidden = true;
-  statusElement.textContent = 'Proof returned to Reddit. Your badge is being applied…';
+  statusElement.textContent = 'Proof sent to Reddit. Return there and refresh your badge status.';
   statusElement.className = 'status success';
 }
 
